@@ -34,4 +34,7 @@ cabal build all --enable-tests
 cabal test all
 ```
 
+CI reads the GHC versions directly from `tested-with` in `ghc-typelits-extra.cabal`
+using [get-tested](https://github.com/Kleidukos/get-tested). Edit that list to change the CI matrix.
+
 For user-visible changes, [add a changelog entry with qlog](RELEASING.md#changelog-entries) in your PR.
