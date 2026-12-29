@@ -19,3 +19,7 @@ as a GHC type-checker plugin:
      where the operation only reduces when "`floor (logBase b x) ~ ceiling (logBase b x)`"
 * `GHC.TypeLits.Extra.GCD`: a type-level [gcd](http://hackage.haskell.org/package/base-4.8.2.0/docs/Prelude.html#v:gcd)
 * `GHC.TypeLits.Extra.LCM`: a type-level [lcm](http://hackage.haskell.org/package/base-4.8.2.0/docs/Prelude.html#v:lcm)
+
+## Contributing
+
+For user-visible changes, [add a changelog entry with qlog](RELEASING.md#changelog-entries) in your PR.
