@@ -18,3 +18,22 @@ as a GHC type-checker plugin:
      where the operation only reduces when "`floor (logBase b x) ~ ceiling (logBase b x)`"
 * `GHC.TypeLits.Extra.GCD`: a type-level [gcd](http://hackage.haskell.org/package/base-4.8.2.0/docs/Prelude.html#v:gcd)
 * `GHC.TypeLits.Extra.LCM`: a type-level [lcm](http://hackage.haskell.org/package/base-4.8.2.0/docs/Prelude.html#v:lcm)
+
+## Contributing
+
+Run `nix develop` for GHC 9.8.4, Cabal, qlog and
+[`clash-release`](https://github.com/clash-lang/clash-release). To switch GHC, use
+`nix develop .#ghc9103`. Available shells are `ghc948`, `ghc967`, `ghc984`,
+`ghc9103`, `ghc9124` and `ghc9142`.
+
+Build before testing so GHC can find the plugins on a fresh checkout.
+
+```sh
+cabal build all --enable-tests
+cabal test all
+```
+
+CI reads the GHC versions directly from `tested-with` in `ghc-typelits-extra.cabal`
+using [get-tested](https://github.com/Kleidukos/get-tested). Edit that list to change the CI matrix.
+
+For user-visible changes, [add a changelog entry with qlog](RELEASING.md#changelog-entries) in your PR.
